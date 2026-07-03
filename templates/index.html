@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Flask Calculator</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Simple Flask Calculator</h1>
+
+<form method="POST">
+
+<label>First Number</label>
+
+<input
+type="number"
+name="num1"
+step="any"
+required>
+
+<label>Operation</label>
+
+<select name="operation">
+
+<option value="+">+</option>
+
+<option value="-">-</option>
+
+<option value="*">*</option>
+
+<option value="/">/</option>
+
+</select>
+
+<label>Second Number</label>
+
+<input
+type="number"
+name="num2"
+step="any"
+required>
+
+<button type="submit">
+Calculate
+</button>
+
+</form>
+
+{% if result is not none %}
+
+<h2>Result = {{ result }}</h2>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>
